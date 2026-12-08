@@ -17,16 +17,18 @@ For Copilot, use [jb-skills-setup-copilot](./jb-skills-setup-copilot.md). In a r
 
 | Reads | Writes |
 |---|---|
-| `CLAUDE.local.md`, `CLAUDE.md`, `.gitignore`, `.git/info/exclude`, `.scratch/`, `docs/`, a root `GLOSSARY.md` / `CONTEXT.md` | the `## jb-skills workflow` section of `CLAUDE.local.md`; ignore entries; `.scratch/`; optionally moves a glossary or ADR folder into `docs/` |
+| `CLAUDE.local.md`, `CLAUDE.md`, `.gitignore`, `.git/info/exclude`, `.scratch/`, `docs/`, a root `GLOSSARY.md` / `CONTEXT.md` | the `## jb-skills workflow` section of `CLAUDE.local.md`; ignore entries; `.scratch/`; optionally moves a glossary into `docs/`; optionally a repo override that keeps existing ADRs |
 
 ## How it works
 
 1. **Explore** what exists, including anything in `CLAUDE.md` that conflicts with the workflow.
-2. **Ask** where to put ignore entries: `.gitignore` (your repos) or `.git/info/exclude` (a client's repo, where nothing should be committed). If it found a glossary or ADR folder outside `docs/`, it offers a `git mv`.
+2. **Ask** where to put ignore entries: `.gitignore` (your repos) or `.git/info/exclude` (a client's repo, where nothing should be committed). If it found a glossary outside `docs/`, it offers a `git mv`. If it found ADRs (`docs/adr/` or an `adr/` folder elsewhere), it offers to leave them for you to fold into design docs (recommended), or to keep ADRs in this repo through a repo override. It never converts them itself. On a re-run it flags repo overrides the template now covers, such as an older "No ADRs" rule, and offers to drop them.
 3. **Confirm**: shows the section and entries it will write, and lets you edit them.
-4. **Write**, then check that `.scratch/` and `CLAUDE.local.md` are really ignored.
+4. **Write**, keeping the section's repo overrides, then check that `.scratch/` and `CLAUDE.local.md` are really ignored.
 
-It doesn't create `docs/glossary.md` or `docs/adr/`. `grill-with-docs` creates those when there is something to write.
+It doesn't create `docs/glossary.md` or any design doc. `grill-with-docs` and the implement skills create those when there is something to write.
+
+The section ends with a `### Repo overrides` subsection for repo-specific changes to the workflow. Re-running setup replaces the rest of the section and keeps the overrides.
 
 ## Origin
 

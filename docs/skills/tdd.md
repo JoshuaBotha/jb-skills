@@ -21,4 +21,4 @@ The reference for the red-green loop: what makes a test worth keeping, where tes
 
 Adapted from [`tdd`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/tdd) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
 
-Upstream `tdd`, almost unchanged. The glossary path became `docs/glossary.md`, seams are taken from the cycle's spec when there is one, and the pointer to upstream's `codebase-design` skill was dropped.
+Upstream `tdd`, almost unchanged. The glossary path became `docs/glossary.md`, the area's design doc is read alongside it, seams are taken from the cycle's spec when there is one, and the pointer to upstream's `codebase-design` skill was dropped.

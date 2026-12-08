@@ -44,9 +44,10 @@ The **build log** at `.scratch/<cycle-slug>/build.md` (in the main checkout) is 
      1. confirms its worktree is based on the integration branch;
      2. builds the ticket test-first by loading the `tdd` skill (in Claude Code: the Skill tool with `jb-skills:tdd`);
      3. makes a WIP commit after each green cycle;
-     4. runs the full suite;
-     5. merges the integration branch tip into its branch;
-     6. reports one line: done, or stuck with the reason.
+     4. if the ticket changes behaviour that a numbered decision in the area's design doc (`docs/<area>/design.md`) explains, or settles a new decision that is hard to reverse, surprising without context and the result of a real trade-off, revises the design doc in the same branch: in place, saying what changed and why;
+     5. runs the full suite;
+     6. merges the integration branch tip into its branch;
+     7. reports one line: done, or stuck with the reason.
    - On done, set the row to `implemented`. On stuck, re-spawn once into the same worktree one tier higher (S to M to L; L stays L at `effort: max`) and log the escalation. Stuck twice: set the row to `blocked` with the reason and continue with the rest of the phase.
 
    (Optional, first run only) Before the first implementer, spawn an exploration subagent for anything the tickets need explored, saving markdown notes in a directory outside the repo. Record that directory in the build log so every later phase reuses it.

@@ -15,11 +15,11 @@ The Copilot twin of [jb-skills-setup-claude](./jb-skills-setup-claude.md). Copil
 
 | Reads | Writes |
 |---|---|
-| `.github/instructions/`, `.github/copilot-instructions.md`, `AGENTS.md`, `.gitignore`, `.git/info/exclude`, `.scratch/`, `docs/` | `.github/instructions/jb-skills.instructions.md`; ignore entries; `.scratch/`; optionally moves a glossary or ADR folder into `docs/` |
+| `.github/instructions/`, `.github/copilot-instructions.md`, `AGENTS.md`, `.gitignore`, `.git/info/exclude`, `.scratch/`, `docs/` | `.github/instructions/jb-skills.instructions.md`; ignore entries; `.scratch/`; optionally moves a glossary into `docs/`; optionally a repo override that keeps existing ADRs |
 
 ## How it works
 
-Same flow as the Claude variant, with one extra question: **commit the instructions file, or keep it local?** Local ignores it through `.git/info/exclude` (right for a client's repo). Committed shares the workflow with the team's Copilot. The `.scratch/` ignore location defaults to the same choice.
+Same flow as the Claude variant, with one extra question: **commit the instructions file, or keep it local?** Local ignores it through `.git/info/exclude` (right for a client's repo). Committed shares the workflow with the team's Copilot. The `.scratch/` ignore location defaults to the same choice. As there, it offers to leave or keep existing ADRs (never converting them), and keeps the file's repo overrides on a re-run.
 
 ## Origin
 

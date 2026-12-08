@@ -8,7 +8,7 @@ license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); 
 
 TDD is the red-green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
-When exploring the codebase, read `docs/glossary.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in `docs/adr/` that touch the area.
+When exploring the codebase, read `docs/glossary.md` (if it exists) so test names and interface vocabulary match the project's domain language, and read and respect the decisions in the area's design doc (`docs/<area>/design.md`, or `docs/design.md`).
 
 ## What a good test is
 

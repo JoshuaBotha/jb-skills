@@ -28,8 +28,9 @@ Work the **frontier**: any ticket whose blockers are all `resolved`, lowest numb
 
 1. Build it test-first at the seams agreed in the spec. Load the `tdd` skill for the loop (in Claude Code: call the Skill tool with `jb-skills:tdd`).
 2. Run type checking and the single test files you're working on regularly.
-3. When its acceptance criteria are met, tick them in the ticket file and set `**Status:** resolved`.
-4. Commit to the current branch, naming the ticket in the message.
+3. If the ticket changes behaviour that a numbered decision in the area's design doc (`docs/<area>/design.md`) explains, or settles a new decision that is hard to reverse, surprising without context and the result of a real trade-off, revise the design doc in the same commit: in place, saying what changed and why, with the dropped option kept under *Considered*.
+4. When its acceptance criteria are met, tick them in the ticket file and set `**Status:** resolved`.
+5. Commit to the current branch, naming the ticket in the message.
 
 Run the full test suite once all tickets are built, and fix what it finds.
 

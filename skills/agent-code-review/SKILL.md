@@ -35,6 +35,8 @@ When found, the spec axis also gets the cycle's `tickets/` folder.
 
 Search the repo for every file that documents how code should be written: `CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.github/instructions/`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `docs/` pages on conventions, linter configs with comments. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
 
+Also collect the **design docs** of every area the diff touches: `docs/<area>/design.md` (or `docs/design.md` in a single-area repo). Their numbered decisions (`S1`, `D4`, ...) bind the code like documented standards. If the repo's agent instructions say it keeps ADRs instead, collect those.
+
 On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch. 3) that applies even when a repo documents nothing. Two rules bind it:
 
 - **The repo overrides.** A documented repo standard always wins. Where it endorses something the baseline would flag, suppress the smell.
@@ -68,8 +70,8 @@ The **Spec subagent** prompt includes:
 The **Standards subagent** prompt includes:
 
 - Both diff commands and the commit list.
-- The standards files you found in step 3, **plus the smell baseline from step 3** pasted in full (the subagent has no other access to it).
-- The brief: "Report, per file or hunk where relevant: (a) every place the diff violates a documented standard, citing the standard (file and rule); and (b) any baseline smell you spot, naming it and quoting the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The standards files and design docs you found in step 3, **plus the smell baseline from step 3** pasted in full (the subagent has no other access to it).
+- The brief: "Report, per file or hunk where relevant: (a) every place the diff violates a documented standard, citing the standard (file and rule); (b) code that contradicts a numbered decision in a design doc, citing the doc and number (a hard violation unless the same diff revises that decision); (c) behaviour changed in an area whose design doc the diff doesn't touch, where a numbered decision explains that behaviour (a judgement call: a bug fix may need no doc change); and (d) any baseline smell you spot, naming it and quoting the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 ### 5. Aggregate
 

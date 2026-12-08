@@ -16,7 +16,7 @@ Each pass through the workflow is a **cycle**, kept in a git-ignored `.scratch/<
   review.md             agent-code-review report
 ```
 
-Other docs go under `docs/` (`docs/glossary.md`, `docs/adr/`), so only `README.md` sits at the repo root. [docs/workflow.md](./docs/workflow.md) walks through a whole cycle.
+Other docs go under `docs/` (`docs/glossary.md`, `docs/<area>/design.md`), so only `README.md` sits at the repo root. [docs/workflow.md](./docs/workflow.md) walks through a whole cycle.
 
 Most of these skills started as a slimmed-down subset of Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills). See [Credits](#credits).
 
@@ -32,7 +32,7 @@ Each name links to the skill's docs page. The `SKILL.md` column is what the agen
 | [jb-skills-setup-copilot](./docs/skills/jb-skills-setup-copilot.md) | The same for Copilot. Writes `.github/instructions/jb-skills.instructions.md`, kept local or committed, your choice. | [SKILL.md](./skills/jb-skills-setup-copilot/SKILL.md) |
 | [jb-skills-init-repo](./docs/skills/jb-skills-init-repo.md) | Set up or align a repo's tooling: mise tool pins and file tasks, uv for Python, CI that runs `mise run check`, and a Repo conventions section in `CLAUDE.md` or `AGENTS.md`. Then offers the setup skills. Commits nothing. | [SKILL.md](./skills/jb-skills-init-repo/SKILL.md) |
 | [grill-me](./docs/skills/grill-me.md) | Relentless interview, one round of numbered questions with recommended answers at a time, until the plan is fully understood. | [SKILL.md](./skills/grill-me/SKILL.md) |
-| [grill-with-docs](./docs/skills/grill-with-docs.md) | The same, also sharpening terms into `docs/glossary.md` and recording ADRs in `docs/adr/` as decisions land. | [SKILL.md](./skills/grill-with-docs/SKILL.md) |
+| [grill-with-docs](./docs/skills/grill-with-docs.md) | The same, also sharpening terms into `docs/glossary.md` and recording numbered decisions in the area's design doc (`docs/<area>/design.md`) as they land. | [SKILL.md](./skills/grill-with-docs/SKILL.md) |
 | [to-spec](./docs/skills/to-spec.md) | Turns the conversation into `.scratch/<cycle>/spec.md`. Synthesis, no new interview. | [SKILL.md](./skills/to-spec/SKILL.md) |
 | [to-tickets](./docs/skills/to-tickets.md) | Splits the spec into vertical-slice tickets with blocking edges and a tier (S/M/L, which suggests a model) per ticket. | [SKILL.md](./skills/to-tickets/SKILL.md) |
 | [implement](./docs/skills/implement.md) | Builds the tickets (or one ticket) in this session, test-first, then runs agent-code-review. | [SKILL.md](./skills/implement/SKILL.md) |

@@ -14,11 +14,11 @@ After `/to-spec`. It also works from a plan in the conversation when there's no 
 
 | Reads | Writes |
 |---|---|
-| `.scratch/<cycle-slug>/spec.md`, the code, `docs/glossary.md`, `docs/adr/` | `.scratch/<cycle-slug>/tickets/NN-<slug>.md`, one per ticket, numbered from `01` in dependency order |
+| `.scratch/<cycle-slug>/spec.md`, the code, `docs/glossary.md`, the design docs of the areas it touches | `.scratch/<cycle-slug>/tickets/NN-<slug>.md`, one per ticket, numbered from `01` in dependency order |
 
 ## How it works
 
-1. **Gather context** from the spec, and **explore** the code it touches, looking for prefactoring that makes the change easy.
+1. **Gather context** from the spec, and **explore** the code it touches, looking for prefactoring that makes the change easy. A ticket that must follow a design decision cites it by number.
 2. **Draft tracer-bullet slices.** Each cuts a narrow but complete path through every layer (schema, API, UI, tests), is verifiable on its own, and fits one fresh context window. Prefactoring comes first.
 3. **Wide refactors** (one mechanical change with a huge blast radius) are the exception. They become expand, migrate in batches, contract, so CI stays green between tickets.
 4. **Mark each ticket** `ready-for-agent` or `ready-for-human`, and give each agent ticket a **tier**:
