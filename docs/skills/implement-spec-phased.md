@@ -22,7 +22,7 @@ Many tickets; tiers that differ enough that a cheap model for S tickets and opus
 2. **Plan**: take each ticket's tier from its `Tier` line (missing means M, flagged), then group the ticket graph into phases of at most N, in dependency order. Review is always the last phase.
 3. **Approval gate**: shows the ticket table and phase plan, and stops. You can override tiers and phases, by telling it or by editing `build.md`. The log on disk wins.
 4. **Resume**: creates or reuses the integration branch, named by the repo's convention, and recovers in-progress tickets from their worktrees.
-5. **Implement the phase**: up to 3 implementers in parallel. Each builds test-first with `tdd`, commits after each green cycle, runs the full suite, and merges the integration tip. A stuck ticket is retried once a tier higher, then marked `blocked`.
+5. **Implement the phase**: up to 3 implementers in parallel. Each builds test-first with `tdd`, commits after each green cycle, revises the area's design doc when the ticket changes a decision it explains, runs the full suite, and merges the integration tip. A stuck ticket is retried once a tier higher, then marked `blocked`.
 6. **Merge** one ticket at a time, and set its ticket file to `resolved`.
 7. **Phase gate**: reports what merged, what's blocked, and the exact command to continue (`/clear`, then the same command). The session ends there.
 8. **Review phase**: `agent-code-review` on the integration branch, fixes in one opus implementer, then worktrees are removed and any draft PR is marked ready.

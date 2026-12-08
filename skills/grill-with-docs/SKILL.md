@@ -1,6 +1,6 @@
 ---
 name: grill-with-docs
-description: A relentless interview to sharpen a plan or design, which also keeps docs/glossary.md and docs/adr/ up to date as decisions land.
+description: A relentless interview to sharpen a plan or design, which also keeps docs/glossary.md and the area's design doc (docs/<area>/design.md) up to date as decisions land.
 disable-model-invocation: true
 license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
 ---
@@ -35,7 +35,7 @@ Finding _facts_ is your job, never the user's. When a frontier question needs a 
 
 ## Domain modelling
 
-Before the first round, read `docs/glossary.md` and the ADRs in `docs/adr/` that touch the area under discussion. If they don't exist, carry on: create them lazily, only when there is something to write.
+Before the first round, read `docs/glossary.md` and the design doc of the area under discussion (`docs/<area>/design.md`, or `docs/design.md` in a single-area repo). If they don't exist, carry on: create them lazily, only when there is something to write.
 
 During the rounds:
 
@@ -44,10 +44,11 @@ During the rounds:
 - **Discuss concrete scenarios.** Stress-test domain relationships with specific scenarios that probe edge cases and force precise boundaries between concepts.
 - **Cross-reference with code.** When the user states how something works, check whether the code agrees, and surface any contradiction: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 - **Update `docs/glossary.md` inline.** When a term is resolved, write it right then, not in a batch at the end. Use [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md). The glossary holds definitions only: no implementation details, no spec, no scratch notes.
-- **Offer ADRs sparingly.** Offer one only when a decision is hard to reverse, surprising without context, **and** the result of a real trade-off. If any of the three is missing, skip it. Write it in `docs/adr/` using [ADR-FORMAT.md](ADR-FORMAT.md).
+- **Challenge against the design doc.** When the plan contradicts a numbered decision, name it: "`docs/silver/design.md` S4 says X. Are we revising S4, or does the plan change?"
+- **Offer design-doc entries sparingly.** Offer one only when a decision is hard to reverse, surprising without context, **and** the result of a real trade-off. If any of the three is missing, skip it, or mention it in the doc's narrative without a number. Write it in the area's design doc using [DESIGN-DOC-FORMAT.md](DESIGN-DOC-FORMAT.md): the decision, the options considered and the evidence, labelled honestly. Add the next number in that doc's style, or revise an existing decision in place.
 
 ## Done
 
-The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed, and every resolved term and agreed ADR written. Don't act on the plan until the user confirms you have reached a shared understanding.
+The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed, and every resolved term and agreed decision written. Don't act on the plan until the user confirms you have reached a shared understanding.
 
 Then tell the user the next step: `/to-spec` turns this conversation into a spec.

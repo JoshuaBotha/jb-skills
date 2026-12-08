@@ -20,7 +20,7 @@ If `.scratch/<cycle-slug>/tickets/` already holds tickets, ask whether to replac
 
 ### 2. Explore the codebase
 
-If you haven't already, explore the code the spec touches. Use the vocabulary in `docs/glossary.md` in ticket titles and descriptions, and respect ADRs in `docs/adr/`. If either is missing, carry on.
+If you haven't already, explore the code the spec touches. Use the vocabulary in `docs/glossary.md` in ticket titles and descriptions, and read and respect the decisions in the design doc of each area the spec touches (`docs/<area>/design.md`, or `docs/design.md`). When a ticket must follow a decision, cite it by doc and number (`docs/silver/design.md S4`) in the ticket. If either is missing, carry on.
 
 Look for chances to prefactor the code so the implementation is easier: "make the change easy, then make the easy change."
 

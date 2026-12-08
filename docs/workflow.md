@@ -18,7 +18,7 @@ The skills work without setup. They create `.scratch/<cycle>/` themselves and wa
 | Step | Skill | Input | Output |
 |---|---|---|---|
 | 1. Grill | `/grill-me` | Your plan, in chat | A shared understanding, in the conversation |
-| | `/grill-with-docs` | Your plan, in chat | The same, plus `docs/glossary.md` terms and `docs/adr/` decisions |
+| | `/grill-with-docs` | Your plan, in chat | The same, plus `docs/glossary.md` terms and numbered decisions in the area's `docs/<area>/design.md` |
 | 2. Spec | `/to-spec [slug]` | The grilling conversation | `.scratch/<slug>/spec.md` |
 | 3. Tickets | `/to-tickets <slug>` | `spec.md` | `.scratch/<slug>/tickets/NN-<slug>.md` |
 | 4. Implement | `/implement <slug>` | spec + tickets | Commits on the current branch, tickets `resolved`, review fixes |
@@ -49,12 +49,24 @@ Every ticket file starts with three lines:
 
 Both implement skills finish with `agent-code-review`. It reviews the diff in two independent subagents, **Spec** (does it do what the spec and tickets asked?) and **Standards** (does it follow the repo's documented conventions, plus a code-smell baseline?), and reports them side by side in `.scratch/<slug>/review.md`. The implement skill then fixes what it found.
 
+## Design docs
+
+Decisions live in one **design doc per area** (package, component or subsystem): `docs/<area>/design.md`, or `docs/design.md` when the repo has one area. Each decision is numbered with the area's prefix (`S1`, `S2`, ... for silver), states the options considered (including dropped ones) and labels its evidence honestly: *researched*, *prototyped*, *measured*, *verified in integration*, or the user's *decision*. Only decisions that are hard to reverse, surprising without context and a real trade-off get a number; smaller ones can sit in the narrative.
+
+- **Read** by every skill before it works in an area, with the glossary.
+- **Written** by `grill-with-docs` when a decision lands, and by the implement skills when a ticket changes one.
+- **Cited** by number from specs, tickets, code comments and other docs (`docs/silver/design.md S4`).
+- **Revised in place** when the code moves on, in the same change as the code: what changed, when and why, with the dropped option kept under *Considered*. Git keeps the history.
+- **Checked** by `agent-code-review`, which flags code that contradicts a decision or changes behaviour without updating its doc.
+
+Operator docs (`docs/<area>/configuration.md` and so on) state only what the code accepts; the why stays in the design doc. The full format is in [DESIGN-DOC-FORMAT.md](../skills/grill-with-docs/DESIGN-DOC-FORMAT.md).
+
 ## Files at a glance
 
 ```
 README.md                 the only doc at the repo root
 docs/glossary.md          domain terms (grill-with-docs)
-docs/adr/NNNN-<slug>.md   decisions (grill-with-docs)
+docs/<area>/design.md     decisions per area (grill-with-docs, implement skills)
 .scratch/<slug>/          one cycle, git-ignored
   spec.md                 to-spec
   tickets/NN-<slug>.md    to-tickets

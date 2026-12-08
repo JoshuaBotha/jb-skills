@@ -19,7 +19,7 @@ The tickets fit in one context window and one model is good enough for all of th
 ## How it works
 
 1. **Load the work**: every unresolved ticket in the cycle, or the one ticket you named. It skips `ready-for-human` tickets and anything blocked by one, and lists them at the end.
-2. **Work the frontier**, lowest number first. For each ticket it loads `tdd`, builds at the spec's agreed seams, runs type checks and single tests along the way, ticks the acceptance criteria, sets `resolved`, and commits.
+2. **Work the frontier**, lowest number first. For each ticket it loads `tdd`, builds at the spec's agreed seams, runs type checks and single tests along the way, revises the area's design doc in the same commit when the ticket changes a decision it explains, ticks the acceptance criteria, sets `resolved`, and commits.
 3. **Run the full suite** once at the end.
 4. **Review** with `agent-code-review` from the session's starting commit, and commit the fixes.
 5. **Report**: resolved, skipped, review findings, leftovers.

@@ -10,7 +10,7 @@ jb-skills is an independent project. It is not affiliated with, endorsed by or m
 |---|---|
 | `skills/grill-me/SKILL.md` | `skills/productivity/grill-me/SKILL.md`, `skills/productivity/grilling/SKILL.md` |
 | `skills/grill-with-docs/SKILL.md` | `skills/engineering/grill-with-docs/SKILL.md`, `skills/productivity/grilling/SKILL.md`, `skills/engineering/domain-modeling/SKILL.md` |
-| `skills/grill-with-docs/ADR-FORMAT.md`, `GLOSSARY-FORMAT.md` | `skills/engineering/domain-modeling/ADR-FORMAT.md`, `GLOSSARY-FORMAT.md` |
+| `skills/grill-with-docs/DESIGN-DOC-FORMAT.md`, `GLOSSARY-FORMAT.md` | `skills/engineering/domain-modeling/ADR-FORMAT.md`, `GLOSSARY-FORMAT.md` |
 | `skills/to-spec/SKILL.md` | `skills/engineering/to-spec/SKILL.md` |
 | `skills/to-tickets/SKILL.md` | `skills/engineering/to-tickets/SKILL.md` |
 | `skills/implement/SKILL.md` | `skills/engineering/implement/SKILL.md` |

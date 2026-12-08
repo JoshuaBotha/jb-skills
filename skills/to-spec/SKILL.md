@@ -12,7 +12,7 @@ This skill takes the current conversation and your understanding of the codebase
 
 1. **Pick the cycle.** The spec lives at `.scratch/<cycle-slug>/spec.md`. If the user passed a slug (`$ARGUMENTS`, or in their message if that placeholder wasn't filled in), use it. Otherwise propose a short kebab-case slug for the feature and confirm it. If `.scratch/<cycle-slug>/spec.md` already exists, ask whether to replace it or pick another slug. If `.scratch/` isn't git-ignored (`git check-ignore -q .scratch/` fails), warn the user and suggest `/jb-skills-setup-claude` or `/jb-skills-setup-copilot`, but carry on.
 
-2. **Explore** the repo to understand the current state of the code, if you haven't already. Use the vocabulary in `docs/glossary.md` throughout the spec, and respect any ADRs in `docs/adr/` that touch the area. If either is missing, carry on.
+2. **Explore** the repo to understand the current state of the code, if you haven't already. Use the vocabulary in `docs/glossary.md` throughout the spec, and read and respect the decisions in the design doc of each area the feature touches (`docs/<area>/design.md`, or `docs/design.md`). Where a decision constrains the spec, cite it by doc and number (`docs/silver/design.md S4`). If either is missing, carry on. Don't write design docs here: that's `/grill-with-docs` before, and the implement skills during.
 
 3. **Sketch the seams** at which the feature will be tested. Prefer existing seams to new ones, and use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better: the ideal is one. Check with the user that the seams match their expectations.
 
