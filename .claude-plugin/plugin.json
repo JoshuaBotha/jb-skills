@@ -1,6 +1,8 @@
 {
   "name": "jb-skills",
+  "version": "0.1.0",
   "description": "Personal agent skills for a grill, spec, tickets, implement workflow, with local .scratch/ cycles. For Claude Code and GitHub Copilot.",
+  "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Joshua Botha",
     "url": "https://github.com/JoshuaBotha"
@@ -8,5 +10,11 @@
   "homepage": "https://github.com/JoshuaBotha/jb-skills",
   "repository": "https://github.com/JoshuaBotha/jb-skills",
   "license": "MIT",
-  "keywords": ["workflow", "spec", "tickets", "tdd", "grilling"]
+  "keywords": [
+    "workflow",
+    "spec",
+    "tickets",
+    "tdd",
+    "grilling"
+  ]
 }

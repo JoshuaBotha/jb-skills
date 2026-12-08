@@ -1,0 +1,30 @@
+# Runs release-please on every push to main. It keeps a release PR open that bumps
+# `version` in .claude-plugin/plugin.json and .release-please-manifest.json and adds to
+# CHANGELOG.md; merging that PR tags the release, which is what installed users update to.
+# Config: release-please-config.json. Commit messages must be Conventional Commits.
+#
+# Not a mise task: release-please needs the GitHub API and the workflow token, so the
+# dedicated action is the better fit than a wrapper script.
+# The repo must allow it: Settings > Actions > General > "Allow GitHub Actions to create
+# and approve pull requests".
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: release-please
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0

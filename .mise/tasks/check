@@ -36,8 +36,8 @@ if ! diff -q skills/jb-skills-setup-claude/WORKFLOW.md skills/jb-skills-setup-co
   fail=1
 fi
 
-if grep -rn "$(printf '\342\200\224')" skills/ docs/ .agents/ README.md CLAUDE.md; then
-  echo "error: em-dash found (see CLAUDE.md rules)" >&2
+if grep -rn "$(printf '\342\200\224')" skills/ docs/ .agents/ README.md .claude/CLAUDE.md; then
+  echo "error: em-dash found (see .claude/CLAUDE.md rules)" >&2
   fail=1
 fi
 
