@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Validate the plugin and marketplace manifests"
+set -euo pipefail
+
+claude plugin validate "$MISE_PROJECT_ROOT"

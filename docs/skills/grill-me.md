@@ -1,0 +1,25 @@
+# grill-me
+
+**Type:** user-invoked, `/grill-me`. **Workflow role:** step 1 (grill). **Source:** [SKILL.md](../../skills/grill-me/SKILL.md).
+
+## What it does
+
+Interviews you relentlessly about a plan until you and the agent share one understanding of it. It never acts on the plan; its output is the conversation, which `/to-spec` then turns into a spec.
+
+## When to use it
+
+You have an idea, a plan or a design to stress-test before building. Use [grill-with-docs](./grill-with-docs.md) instead when the discussion will name domain concepts or settle hard-to-reverse decisions that should be written down.
+
+## How it works
+
+- The plan is a **design tree**: each decision branches into the decisions that depend on it.
+- The **frontier** is every decision whose prerequisites are settled. Each **round** asks the whole frontier at once, numbered, each question with a recommended answer and worded so "yes" accepts it.
+- Your answers move the frontier outward; the next round asks what has just become answerable. Questions that depend on another question still open in the same round wait for a later round.
+- **Facts are the agent's job, decisions are yours.** Anything it can look up (code, files, docs) it finds itself, using a subagent for broad searches, rather than asking you.
+- It's done when the frontier is empty and you confirm the shared understanding. Then it points at `/to-spec`.
+
+A very long session usually means the scope is too big for one cycle: split it.
+
+## Origin
+
+Upstream `grill-me` was a one-line wrapper that called a shared `grilling` skill. Here the grilling content is inlined, so no cross-skill call is needed.

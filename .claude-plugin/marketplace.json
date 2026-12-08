@@ -1,0 +1,14 @@
+{
+  "name": "jb-skills",
+  "owner": {
+    "name": "Joshua Botha"
+  },
+  "description": "Single-plugin marketplace for jb-skills. Not listed in any public marketplace.",
+  "plugins": [
+    {
+      "name": "jb-skills",
+      "source": "./",
+      "description": "Grill, spec, tickets, implement workflow skills for Claude Code and GitHub Copilot."
+    }
+  ]
+}

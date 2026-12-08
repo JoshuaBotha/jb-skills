@@ -1,0 +1,40 @@
+# implement-spec-phased
+
+**Type:** user-invoked, `/implement-spec-phased <cycle-slug> [phase size, default 5]`. **Workflow role:** step 4 (implement), multi-session. **Source:** [SKILL.md](../../skills/implement-spec-phased/SKILL.md), [PHASES.md](../../skills/implement-spec-phased/PHASES.md), [BUILD-LOG.md](../../skills/implement-spec-phased/BUILD-LOG.md).
+
+## What it does
+
+Builds a whole cycle on one **integration branch**, a **phase** of N tickets at a time. Each ticket gets its own git worktree and its own implementer subagent, started at the model its tier names. A merger subagent lands tickets one at a time. Progress lives in a **build log** on disk, so each phase can run in a fresh session and a killed run resumes where it stopped.
+
+## When to use it
+
+Many tickets; tiers that differ enough that a cheap model for S tickets and opus for L tickets is worth it; or work that should pause at checkpoints. For a handful of tickets, [implement](./implement.md) is simpler.
+
+## Reads and writes
+
+| Reads | Writes |
+|---|---|
+| `.scratch/<cycle-slug>/spec.md`, `tickets/*.md` (including their `Tier` lines), `build.md` | `.scratch/<cycle-slug>/build.md`; worktrees at `<repo>-worktrees/<NN>` on branches `<cycle>/<NN>`; the integration branch (`feat/<cycle>` or the repo's convention); ticket `Status: resolved`; `review.md`; optionally a draft PR |
+
+## How it works
+
+1. **Load state** from the build log, or start a new one.
+2. **Plan**: take each ticket's tier from its `Tier` line (missing means M, flagged), then group the ticket graph into phases of at most N, in dependency order. Review is always the last phase.
+3. **Approval gate**: shows the ticket table and phase plan, and stops. You can override tiers and phases, by telling it or by editing `build.md`. The log on disk wins.
+4. **Resume**: creates or reuses the integration branch, named by the repo's convention, and recovers in-progress tickets from their worktrees.
+5. **Implement the phase**: up to 3 implementers in parallel. Each builds test-first with `tdd`, commits after each green cycle, runs the full suite, and merges the integration tip. A stuck ticket is retried once a tier higher, then marked `blocked`.
+6. **Merge** one ticket at a time, and set its ticket file to `resolved`.
+7. **Phase gate**: reports what merged, what's blocked, and the exact command to continue (`/clear`, then the same command). The session ends there.
+8. **Review phase**: `agent-code-review` on the integration branch, fixes in one opus implementer, then worktrees are removed and any draft PR is marked ready.
+
+## Ticket states in the build log
+
+`queued`, `in-progress`, `implemented`, `merged`, `blocked`, and `human` for a `ready-for-human` ticket, which counts as done once its file says `resolved`.
+
+## Harness notes
+
+Choosing a subagent's model per call is a Claude Code feature. In Copilot the implementers run at the default model, and the tiers only inform you at the approval gate.
+
+## Origin
+
+A personal skill built on upstream `implement-spec`. In moving it here, triage scoring moved out to `to-tickets` (it now reads tiers rather than scoring), and the build log moved into the cycle folder.
