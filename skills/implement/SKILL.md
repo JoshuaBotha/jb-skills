@@ -3,6 +3,7 @@ name: implement
 description: "Implement a cycle's spec and tickets (or a single ticket) in this session, test-first, then review the result against the spec."
 argument-hint: "<cycle slug, spec path or ticket path>"
 disable-model-invocation: true
+license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
 ---
 
 Implement the work in a `.scratch/` cycle, in this session.

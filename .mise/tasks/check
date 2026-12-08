@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Validate the plugin, frontmatter names, WORKFLOW.md copies, docs pages and README entries"
+#MISE description="Validate the plugin, frontmatter names, attribution, WORKFLOW.md copies, docs pages and README entries"
 #MISE depends=["validate"]
 set -euo pipefail
 
@@ -27,6 +27,15 @@ for page in docs/skills/*.md; do
   name="$(basename "$page" .md)"
   if [ ! -d "skills/$name" ]; then
     echo "error: $page has no matching skills/$name/ (stale after a rename?)" >&2
+    fail=1
+  fi
+done
+
+# Attribution: every skill mapped in THIRD_PARTY_NOTICES.md carries a license: line.
+# Reads the first path of each table row, so give each skill its own row.
+for dir in $(sed -n 's/^| `skills\/\([^/`]*\)\/.*/\1/p' THIRD_PARTY_NOTICES.md | sort -u); do
+  if ! sed -n '2,/^---$/p' "skills/$dir/SKILL.md" | grep -q '^license:'; then
+    echo "error: skills/$dir is listed in THIRD_PARTY_NOTICES.md but its SKILL.md has no license: line" >&2
     fail=1
   fi
 done

@@ -31,4 +31,6 @@ The implement skills call it automatically. Ask for it yourself to review a bran
 
 ## Origin
 
+Adapted from [`code-review`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/code-review) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+
 Upstream `code-review`, renamed because Claude Code and Copilot CLI both ship a built-in `code-review` that a bare name would hit. The new name says what it is: a code review run by agents, on two axes. It now finds the spec in the local cycle folder instead of an issue tracker, and writes `review.md`.

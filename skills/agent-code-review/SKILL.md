@@ -1,6 +1,7 @@
 ---
 name: agent-code-review
 description: "Review the changes since a fixed point (commit, branch, tag or merge-base) on two axes, in parallel subagents: Spec (does the code match the .scratch/<cycle>/spec.md and tickets?) and Standards (does it follow this repo's documented standards and a code-smell baseline?). Use when the user wants to review a branch, a PR or work-in-progress changes against a spec, asks to \"review since X\", or when an implement skill finishes."
+license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
 ---
 
 Two-axis review of the changes since a fixed point:

@@ -40,11 +40,20 @@ A personal agent-skills plugin for **Claude Code and GitHub Copilot only**. Othe
 
 **Adapting a skill from elsewhere** (such as `mattpocock/skills`): copy it in, then strip ecosystem material: other harnesses' metadata, issue-tracker and label indirection, routers, setup pointers to other plugins, and references to skills that aren't in this repo. Inline a dependency when it's short. Record what changed in the docs page's Origin section, and in an ADR if the decision is significant.
 
+**Attribution** (required for anything copied from elsewhere, so licenses are honoured): only copy from sources whose license allows it, such as MIT. Then:
+
+1. Add a row to `THIRD_PARTY_NOTICES.md` mapping the new file to its source path and tag. For a new source, add a section with its license text exactly as published.
+2. Add a `license:` line to the skill's frontmatter naming the license, the source and its copyright holder, and pointing at `THIRD_PARTY_NOTICES.md` (copy the line from an existing adapted skill).
+3. Open the docs page's Origin section with a link to the exact upstream source at its tag.
+4. Keep the README Credits list current. Never present upstream work as new, and never imply the upstream author endorses this repo.
+
+Skills written from scratch get no `license:` line.
+
 **Changing or renaming a skill**: update its docs page in the same change. A rename touches the folder, the `name:` line, the docs page filename, the README, `.agents/invocation.md`, `WORKFLOW.md`, `docs/workflow.md`, and every plugin-qualified reference (`grep -rn "<old-name>" .`).
 
 ## Releases
 
-Commit messages on `main` (or squash-merged PR titles) follow [Conventional Commits](https://www.conventionalcommits.org/): `feat:` for a new or changed skill behaviour, `fix:` for a correction, `docs:`, `ci:`, `chore:` and so on, with `!` or a `BREAKING CHANGE:` footer for a change that breaks how installed users invoke a skill. release-please reads them.
+Commit messages on `main` (or squash-merged PR titles) follow [Conventional Commits](https://www.conventionalcommits.org/): `feat:` for a new or changed skill behaviour, `fix:` for a correction, `docs:`, `ci:`, `chore:` and so on, with `!` or a `BREAKING CHANGE:` footer for a change that breaks how installed users invoke a skill. release-please reads them. PRs are squash-merged with the PR title as the commit message, and `.github/workflows/pr-title.yml` fails a PR whose title isn't conventional (the subject starts lowercase).
 
 On every push to `main`, `.github/workflows/release.yml` runs release-please, which keeps a release PR open. That PR bumps `version` in `.claude-plugin/plugin.json` and `.release-please-manifest.json`, and adds to `CHANGELOG.md`. Merging it tags the release, and installed users then see the update. Before 1.0.0, `feat:` bumps the minor version and a breaking change bumps the minor version too (`bump-minor-pre-major`). `chore:` commits are left out of the changelog.
 

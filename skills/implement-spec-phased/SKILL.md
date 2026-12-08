@@ -3,6 +3,7 @@ name: implement-spec-phased
 description: "Implement a cycle's spec and tickets in resumable phases, with one subagent per ticket at the model its tier suggests."
 argument-hint: "<cycle slug or spec path> [phase size, default 5]"
 disable-model-invocation: true
+license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
 ---
 
 Arguments: `$ARGUMENTS` (if that placeholder wasn't filled in, take them from the user's message). The first is the cycle slug or spec path; the optional second is the **phase size** N (default 5).

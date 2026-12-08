@@ -49,4 +49,6 @@ After `/to-spec`. It also works from a plan in the conversation when there's no 
 
 ## Origin
 
+Adapted from [`to-tickets`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/to-tickets) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+
 Upstream published to a configured tracker (local files or GitHub/GitLab issues with native blocking links and labels). Here it is local files only. Tiers are new: they came from the triage step of the personal `implement-spec-phased` and moved here, so every ticket carries its suggested model whichever implement skill builds it.

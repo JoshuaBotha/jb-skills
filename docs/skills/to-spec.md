@@ -26,4 +26,6 @@ Right after a grilling session reaches a shared understanding, in the same sessi
 
 ## Origin
 
+Adapted from [`to-spec`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/to-spec) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+
 Upstream published the spec to a configured issue tracker and applied a triage label. Here it always writes to the local cycle folder.

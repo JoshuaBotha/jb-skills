@@ -26,4 +26,6 @@ The tickets fit in one context window and one model is good enough for all of th
 
 ## Origin
 
+Adapted from [`implement`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/implement) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+
 Upstream `implement` fetched work from a configured tracker and committed once at the end. Here it reads the local cycle, commits per ticket (each ticket is a complete slice), and uses the plugin-qualified `jb-skills:tdd` / `jb-skills:agent-code-review` so it never picks up a same-named skill from another plugin.

@@ -18,7 +18,7 @@ Each pass through the workflow is a **cycle**, kept in a git-ignored `.scratch/<
 
 Other docs go under `docs/` (`docs/glossary.md`, `docs/adr/`), so only `README.md` sits at the repo root. [docs/workflow.md](./docs/workflow.md) walks through a whole cycle.
 
-Derived from a slimmed-down subset of [mattpocock/skills](https://github.com/mattpocock/skills). [ADR 0001](./.agents/adr/0001-adopt-slim-matt-pocock-skills.md) lists what was kept and what was dropped.
+Most of these skills started as a slimmed-down subset of Matt Pocock's [mattpocock/skills](https://github.com/mattpocock/skills). See [Credits](#credits).
 
 ## Skills
 
@@ -126,3 +126,21 @@ mise run check          # validate the plugin, frontmatter names, the WORKFLOW.m
 ```
 
 [.claude/CLAUDE.md](./.claude/CLAUDE.md) covers how to add or change a skill, and how releases work. Maintainer conventions are in [.agents/](./.agents/).
+
+## Credits
+
+This plugin started from [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, at [v1.3.2](https://github.com/mattpocock/skills/tree/v1.3.2). It is the starting point for most of the skills here and the inspiration for the whole workflow, from grilling a plan through to implementing it. Thanks to Matt for publishing it under the MIT License.
+
+What came from there:
+
+- **Adapted from upstream skills:** grill-me, grill-with-docs, to-spec, to-tickets, implement, tdd, agent-code-review (upstream `code-review`), and the two setup skills (upstream `setup-matt-pocock-skills`).
+- **Built on an upstream skill:** implement-spec-phased started from upstream `implement-spec`.
+- **New here:** jb-skills-init-repo. Its shape follows the setup skills.
+
+Each skill's docs page links to its upstream source and says what changed. [ADR 0001](./.agents/adr/0001-adopt-slim-matt-pocock-skills.md) explains what was kept and dropped, and why. [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) maps each adapted file to its source and reproduces the upstream license.
+
+jb-skills is an independent project, not affiliated with or endorsed by Matt Pocock. Please report problems with these skills here, not upstream.
+
+## License
+
+MIT, see [LICENSE](./LICENSE). Portions are adapted from mattpocock/skills, Copyright (c) 2026 Matt Pocock, also under the MIT License (see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)).

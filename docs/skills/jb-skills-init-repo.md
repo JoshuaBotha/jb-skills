@@ -40,4 +40,4 @@ The section in [CONVENTIONS.md](../../skills/jb-skills-init-repo/CONVENTIONS.md)
 
 ## Origin
 
-New in jb-skills. The conventions are distilled from the maintainer's global agent preferences (mise, uv, CI) and from their recent repos. From those repos it takes the practices the global preferences don't spell out: SHA-pinned actions with Dependabot, `UV_LOCKED=1` in CI, `cd "$MISE_PROJECT_ROOT"` in every task, and `_default` task files.
+New in jb-skills, with no upstream text. Its explore, ask, confirm, write shape follows the setup skills, which were adapted from [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/setup-matt-pocock-skills) in [mattpocock/skills](https://github.com/mattpocock/skills) (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)). The conventions are distilled from the maintainer's global agent preferences (mise, uv, CI) and from their recent repos. From those repos it takes the practices the global preferences don't spell out: SHA-pinned actions with Dependabot, `UV_LOCKED=1` in CI, `cd "$MISE_PROJECT_ROOT"` in every task, and `_default` task files.

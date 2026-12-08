@@ -2,6 +2,7 @@
 name: jb-skills-setup-copilot
 description: "Set up this repo for the jb-skills workflow in GitHub Copilot: a workflow guide in .github/instructions/, a git-ignored .scratch/ folder, and the docs/ layout."
 disable-model-invocation: true
+license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
 ---
 
 # Setup for GitHub Copilot

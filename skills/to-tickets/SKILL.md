@@ -3,6 +3,7 @@ name: to-tickets
 description: "Break a spec (or the current conversation) into tracer-bullet tickets under .scratch/<cycle>/tickets/, each with its blocking edges and a complexity tier with a suggested model."
 argument-hint: "[cycle slug or spec path]"
 disable-model-invocation: true
+license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
 ---
 
 # To Tickets
