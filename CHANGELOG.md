@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/JoshuaBotha/jb-skills/compare/v0.2.0...v0.3.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* skills no longer read or write docs/adr/. Decisions live in docs/<area>/design.md (or docs/design.md), numbered per area. Re-run /jb-skills-setup-claude or /jb-skills-setup-copilot in repos with ADRs to keep them through a repo override, or fold them into design docs.
+
+### Features
+
+* record decisions in per-area design docs instead of ADRs ([#3](https://github.com/JoshuaBotha/jb-skills/issues/3)) ([85e42c9](https://github.com/JoshuaBotha/jb-skills/commit/85e42c99e9ea55c6ceeb490d112754e89dcc5402))
+
 ## [0.2.0](https://github.com/JoshuaBotha/jb-skills/compare/v0.1.0...v0.2.0) (2026-12-08)
 
 
