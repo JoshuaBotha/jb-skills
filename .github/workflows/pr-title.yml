@@ -1,0 +1,32 @@
+# Fails a PR whose title isn't a Conventional Commit (`feat: ...`, `fix(scope): ...`,
+# `feat!: ...`). PRs are squash-merged with the title as the commit message, and
+# release-please reads those messages to pick the next version and write CHANGELOG.md.
+#
+# Not a mise task: it checks the PR's metadata through the GitHub API, not the code.
+# pull_request_target so it also runs on PRs from forks. That trigger is safe here
+# because nothing checks out or runs the PR's code, and the token is read-only.
+name: PR title
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-title:
+    name: Conventional PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # Default types (feat, fix, docs, style, refactor, perf, test, build, ci, chore,
+          # revert); a scope is optional. The subject must start with a lowercase letter.
+          subjectPattern: ^[a-z].+$
+          subjectPatternError: |
+            The subject "{subject}" in the PR title "{title}" must start with a
+            lowercase letter, for example "feat: add the X skill".

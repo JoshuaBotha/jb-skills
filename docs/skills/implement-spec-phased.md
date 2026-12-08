@@ -37,4 +37,6 @@ Choosing a subagent's model per call is a Claude Code feature. In Copilot the im
 
 ## Origin
 
+Starts from [`implement-spec`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/implement-spec) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+
 A personal skill built on upstream `implement-spec`. In moving it here, triage scoring moved out to `to-tickets` (it now reads tiers rather than scoring), and the build log moved into the cycle folder.

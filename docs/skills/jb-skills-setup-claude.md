@@ -30,4 +30,6 @@ It doesn't create `docs/glossary.md` or `docs/adr/`. `grill-with-docs` creates t
 
 ## Origin
 
-Adapted from upstream `setup-matt-pocock-skills`. That skill configured a pluggable issue tracker, triage labels and a domain-doc layout into `docs/agents/*.md`, and picked `CLAUDE.md` or `AGENTS.md`. Here the conventions are fixed and built into the skills, so setup only writes the guide and the ignore entries, into a file that is never committed.
+Adapted from [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/setup-matt-pocock-skills) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+
+Upstream, that skill configured a pluggable issue tracker, triage labels and a domain-doc layout into `docs/agents/*.md`, and picked `CLAUDE.md` or `AGENTS.md`. Here the conventions are fixed and built into the skills, so setup only writes the guide and the ignore entries, into a file that is never committed.

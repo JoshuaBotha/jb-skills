@@ -3,6 +3,7 @@ name: to-spec
 description: "Turn the current conversation into a spec at .scratch/<cycle>/spec.md: no interview, just synthesis of what you've already discussed."
 argument-hint: "[cycle slug]"
 disable-model-invocation: true
+license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
 ---
 
 This skill takes the current conversation and your understanding of the codebase, and writes a spec. Do NOT interview the user; synthesise what you already know.

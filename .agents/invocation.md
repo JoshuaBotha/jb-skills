@@ -9,7 +9,7 @@ Current split:
 
 | User-invoked | Model-invoked |
 |---|---|
-| jb-skills-setup-claude, jb-skills-setup-copilot, grill-me, grill-with-docs, to-spec, to-tickets, implement, implement-spec-phased | tdd, agent-code-review |
+| jb-skills-init-repo, jb-skills-setup-claude, jb-skills-setup-copilot, grill-me, grill-with-docs, to-spec, to-tickets, implement, implement-spec-phased | tdd, agent-code-review |
 
 ## Calling one skill from another
 

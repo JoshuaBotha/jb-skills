@@ -2,6 +2,7 @@
 name: grill-me
 description: A relentless interview to sharpen a plan or design, one round of questions at a time.
 disable-model-invocation: true
+license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
 ---
 
 Interview the user relentlessly about their plan, decision or idea until you reach a shared understanding. Map it as a **design tree**: every decision branches into the decisions that hang off it.

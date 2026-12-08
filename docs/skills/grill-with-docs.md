@@ -29,4 +29,6 @@ The grilling rounds run as in `grill-me`. Alongside them it:
 
 ## Origin
 
+Adapted from [`grill-with-docs`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/grill-with-docs), [`grilling`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/productivity/grilling) and [`domain-modeling`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/domain-modeling) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+
 Upstream it was a wrapper calling two shared skills, `grilling` and `domain-modeling`. Both are inlined here. The glossary moved from the repo root (`GLOSSARY.md`, with multi-context `GLOSSARY-MAP.md` support) to a single `docs/glossary.md`.

@@ -23,4 +23,6 @@ Same flow as the Claude variant, with one extra question: **commit the instructi
 
 ## Origin
 
+Adapted from [`setup-matt-pocock-skills`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/setup-matt-pocock-skills) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+
 Split out of upstream `setup-matt-pocock-skills` so that each agent gets its guide in the file it actually reads. The two setup skills share one `WORKFLOW.md` template, kept byte-identical by `mise run check`.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Validate the plugin, frontmatter names, WORKFLOW.md copies, docs pages and README entries"
+#MISE description="Validate the plugin, frontmatter names, attribution, WORKFLOW.md copies, docs pages and README entries"
 #MISE depends=["validate"]
 set -euo pipefail
 
@@ -31,13 +31,22 @@ for page in docs/skills/*.md; do
   fi
 done
 
+# Attribution: every skill mapped in THIRD_PARTY_NOTICES.md carries a license: line.
+# Reads the first path of each table row, so give each skill its own row.
+for dir in $(sed -n 's/^| `skills\/\([^/`]*\)\/.*/\1/p' THIRD_PARTY_NOTICES.md | sort -u); do
+  if ! sed -n '2,/^---$/p' "skills/$dir/SKILL.md" | grep -q '^license:'; then
+    echo "error: skills/$dir is listed in THIRD_PARTY_NOTICES.md but its SKILL.md has no license: line" >&2
+    fail=1
+  fi
+done
+
 if ! diff -q skills/jb-skills-setup-claude/WORKFLOW.md skills/jb-skills-setup-copilot/WORKFLOW.md >/dev/null; then
   echo "error: skills/jb-skills-setup-claude/WORKFLOW.md and skills/jb-skills-setup-copilot/WORKFLOW.md differ" >&2
   fail=1
 fi
 
-if grep -rn "$(printf '\342\200\224')" skills/ docs/ .agents/ README.md CLAUDE.md; then
-  echo "error: em-dash found (see CLAUDE.md rules)" >&2
+if grep -rn "$(printf '\342\200\224')" skills/ docs/ .agents/ README.md .claude/CLAUDE.md; then
+  echo "error: em-dash found (see .claude/CLAUDE.md rules)" >&2
   fail=1
 fi
 

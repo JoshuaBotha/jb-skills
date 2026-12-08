@@ -22,4 +22,6 @@ A very long session usually means the scope is too big for one cycle: split it.
 
 ## Origin
 
+Adapted from [`grill-me`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/productivity/grill-me) and [`grilling`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/productivity/grilling) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
+
 Upstream `grill-me` was a one-line wrapper that called a shared `grilling` skill. Here the grilling content is inlined, so no cross-skill call is needed.

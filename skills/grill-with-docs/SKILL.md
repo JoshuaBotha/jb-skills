@@ -2,6 +2,7 @@
 name: grill-with-docs
 description: A relentless interview to sharpen a plan or design, which also keeps docs/glossary.md and docs/adr/ up to date as decisions land.
 disable-model-invocation: true
+license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
 ---
 
 Two disciplines run together for the whole session: **grilling** the plan until there's a shared understanding, and **domain modelling**, which sharpens the project's language and writes it down the moment it crystallises.
