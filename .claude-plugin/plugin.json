@@ -1,6 +1,6 @@
 {
   "name": "jb-skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Personal agent skills for a grill, spec, tickets, implement workflow, with local .scratch/ cycles. For Claude Code and GitHub Copilot.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
