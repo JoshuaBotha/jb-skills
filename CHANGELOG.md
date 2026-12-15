@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/JoshuaBotha/jb-skills/compare/v0.3.0...v0.4.0) (2026-12-15)
+
+
+### Features
+
+* make ticket tiers model-neutral and document Copilot Fusion ([#6](https://github.com/JoshuaBotha/jb-skills/issues/6)) ([3bd4a77](https://github.com/JoshuaBotha/jb-skills/commit/3bd4a77bdc8f7416ff8209537afc59c2e0d3fe1b))
+
 ## [0.3.0](https://github.com/JoshuaBotha/jb-skills/compare/v0.2.0...v0.3.0) (2026-12-08)
 
 
