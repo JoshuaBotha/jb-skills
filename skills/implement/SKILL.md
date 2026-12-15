@@ -20,7 +20,7 @@ If the cycle has no tickets, work from the spec directly, in the order its user 
 
 Skip `ready-for-human` tickets, and any ticket blocked by one that isn't `resolved`. List them for the user at the end.
 
-If the tickets are many, or their tiers suggest a stronger model than this session's, say so before starting: `/implement-spec-phased <cycle-slug>` builds them in phases with one subagent per ticket.
+If the tickets are many, or their tiers differ enough to want different models or effort levels (in Claude Code, `opus` for L tickets; in Copilot, a higher Copilot Fusion level), say so before starting: `/implement-spec-phased <cycle-slug>` builds them in phases with one subagent per ticket.
 
 ## 2. Build, ticket by ticket
 

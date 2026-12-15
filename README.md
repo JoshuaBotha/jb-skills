@@ -11,7 +11,7 @@ Each pass through the workflow is a **cycle**, kept in a git-ignored `.scratch/<
 ```
 .scratch/<cycle-slug>/
   spec.md               from /to-spec
-  tickets/NN-<slug>.md  from /to-tickets (status, blockers, tier + suggested model)
+  tickets/NN-<slug>.md  from /to-tickets (status, blockers, tier)
   build.md              /implement-spec-phased build log
   review.md             agent-code-review report
 ```
@@ -34,9 +34,9 @@ Each name links to the skill's docs page. The `SKILL.md` column is what the agen
 | [grill-me](./docs/skills/grill-me.md) | Relentless interview, one round of numbered questions with recommended answers at a time, until the plan is fully understood. | [SKILL.md](./skills/grill-me/SKILL.md) |
 | [grill-with-docs](./docs/skills/grill-with-docs.md) | The same, also sharpening terms into `docs/glossary.md` and recording numbered decisions in the area's design doc (`docs/<area>/design.md`) as they land. | [SKILL.md](./skills/grill-with-docs/SKILL.md) |
 | [to-spec](./docs/skills/to-spec.md) | Turns the conversation into `.scratch/<cycle>/spec.md`. Synthesis, no new interview. | [SKILL.md](./skills/to-spec/SKILL.md) |
-| [to-tickets](./docs/skills/to-tickets.md) | Splits the spec into vertical-slice tickets with blocking edges and a tier (S/M/L, which suggests a model) per ticket. | [SKILL.md](./skills/to-tickets/SKILL.md) |
+| [to-tickets](./docs/skills/to-tickets.md) | Splits the spec into vertical-slice tickets with blocking edges and a tier (S/M/L, which sets effort; the model is chosen per harness) per ticket. | [SKILL.md](./skills/to-tickets/SKILL.md) |
 | [implement](./docs/skills/implement.md) | Builds the tickets (or one ticket) in this session, test-first, then runs agent-code-review. | [SKILL.md](./skills/implement/SKILL.md) |
-| [implement-spec-phased](./docs/skills/implement-spec-phased.md) | Builds in resumable phases of N tickets: one subagent per ticket at its tier's model, merged to an integration branch, then agent-code-review. | [SKILL.md](./skills/implement-spec-phased/SKILL.md) |
+| [implement-spec-phased](./docs/skills/implement-spec-phased.md) | Builds in resumable phases of N tickets: one subagent per ticket at its tier's effort (and, in Claude Code, model), merged to an integration branch, then agent-code-review. | [SKILL.md](./skills/implement-spec-phased/SKILL.md) |
 
 **Model-invoked** (the agent loads them when they fit, and the implement skills call them):
 
