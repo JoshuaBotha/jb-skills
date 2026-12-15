@@ -29,7 +29,7 @@ Steps 2 and 3 run in the same session as the grilling, because `to-spec` synthes
 ## Choosing between the variants
 
 - **grill-me vs grill-with-docs**: use `grill-with-docs` when the discussion will name or rename domain concepts, or make decisions a future reader would question. Otherwise `grill-me` is lighter.
-- **implement vs implement-spec-phased**: use `implement` when the tickets fit one context window and one model is fine. Use `implement-spec-phased` when there are many tickets, when tiers differ (a cheap model for S tickets, opus for L), or when the work should stop and resume across sessions.
+- **implement vs implement-spec-phased**: use `implement` when the tickets fit one context window and one model is fine. Use `implement-spec-phased` when there are many tickets, when tiers differ (in Claude Code, sonnet for S tickets and opus for L), or when the work should stop and resume across sessions.
 
 ## Tickets, tiers and status
 
@@ -38,12 +38,12 @@ Every ticket file starts with three lines:
 ```
 **Status:** ready-for-agent
 **Blocked by:** 01, 03
-**Tier:** M (sonnet / medium): extends the envelope seam
+**Tier:** M (medium): extends the envelope seam
 ```
 
 - **Status**: `ready-for-agent`, `ready-for-human` (needs a person: credentials, a console, a decision) or `resolved`. The implement skills set `resolved`.
 - **Blocked by**: the ticket graph. Implementers work the **frontier**, meaning the tickets whose blockers are all resolved.
-- **Tier**: S, M or L, scored by `to-tickets` from the ticket's signals (see [to-tickets](./skills/to-tickets.md)). `implement-spec-phased` spawns each ticket's subagent at that model. For `implement`, the tier is a hint about which model this session should run on.
+- **Tier**: S, M or L, scored by `to-tickets` from the ticket's signals (see [to-tickets](./skills/to-tickets.md)). The tier sets effort and names no model, so tickets work in either harness. `implement-spec-phased` maps it to a model per harness: in Claude Code, `sonnet` for S and M and `opus` for L; in Copilot, the session's model for every ticket, unless you name one at the approval gate. To run on Copilot Fusion, pick it in the model picker: Standard for S and M work, High or Max for L. Fusion doesn't pin subagents, and GitHub doesn't document whether they inherit it. For `implement`, the tier is a hint about the model or effort level to run the session at.
 
 ## The review
 

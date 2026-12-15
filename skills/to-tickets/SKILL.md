@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: "Break a spec (or the current conversation) into tracer-bullet tickets under .scratch/<cycle>/tickets/, each with its blocking edges and a complexity tier with a suggested model."
+description: "Break a spec (or the current conversation) into tracer-bullet tickets under .scratch/<cycle>/tickets/, each with its blocking edges and a complexity tier."
 argument-hint: "[cycle slug or spec path]"
 disable-model-invocation: true
 license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); see THIRD_PARTY_NOTICES.md at the jb-skills repo root."
@@ -8,7 +8,7 @@ license: "MIT. Adapted from mattpocock/skills (Copyright (c) 2026 Matt Pocock); 
 
 # To Tickets
 
-Break a spec, plan or conversation into **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it and the **tier** that suggests which model should build it.
+Break a spec, plan or conversation into **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it and the **tier** that says how hard it is and how much effort to spend on it.
 
 ## Process
 
@@ -41,7 +41,7 @@ Give each ticket its **blocking edges**: the other tickets that must be resolved
 
 Mark each ticket `ready-for-agent`, or `ready-for-human` when it needs a person (credentials, a console click-through, a decision only they can make).
 
-Give each `ready-for-agent` ticket a **tier** (S, M or L) with a model, effort and a few-word reason, following [TIERS.md](TIERS.md).
+Give each `ready-for-agent` ticket a **tier** (S, M or L) with its effort and a few-word reason, following [TIERS.md](TIERS.md). Tiers name no model: the implement skills map them to one per harness.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so one edit breaks many call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand, migrate, contract**:
 
@@ -58,7 +58,7 @@ Present the breakdown as a numbered list. For each ticket show:
 - **Title**: short and descriptive
 - **Blocked by**: which tickets (if any) must be resolved first
 - **Status**: `ready-for-agent` or `ready-for-human`
-- **Tier**: tier, model / effort, and the reason
+- **Tier**: tier, effort, and the reason
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
 Ask:
@@ -86,7 +86,7 @@ Then report the tickets written and name the next step: `/implement <cycle-slug>
 
 **Blocked by:** <ticket numbers, or "None (can start immediately)">
 
-**Tier:** <S|M|L> (<model> / <effort>): <reason>
+**Tier:** <S|M|L> (<effort>): <reason>
 
 **Spec:** `.scratch/<cycle-slug>/spec.md` <sections or user-story numbers this ticket covers>
 

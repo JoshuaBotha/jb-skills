@@ -26,4 +26,4 @@ Prefer inlining over a call when the called content is short and has only one or
 ## Harness notes
 
 - `argument-hint` and `$ARGUMENTS` are Claude Code extensions. A skill that uses `$ARGUMENTS` also says to take the arguments from the user's message when the placeholder wasn't substituted (Copilot).
-- Only Claude Code lets a skill pick a subagent's `model` per call. Skills that tier work by model treat the tier as advisory elsewhere.
+- Skills never name a model outside a Claude Code parenthetical. Tiers name an effort; Claude Code maps them to `sonnet` or `opus`, and every other harness runs subagents at the session's model (see [ADR 0004](./adr/0004-model-neutral-tiers.md)).

@@ -11,9 +11,9 @@ This repo uses the jb-skills plugin. Work moves through one **cycle** per featur
 | 1. Grill | `/grill-me` | You have a plan or idea to stress-test, and the domain language is already clear. |
 | | `/grill-with-docs` | Same, but the discussion should also sharpen terms in `docs/glossary.md` and record hard-to-reverse decisions in the area's design doc, `docs/<area>/design.md`. |
 | 2. Spec | `/to-spec` | The grilling reached a shared understanding. It synthesises the conversation into `spec.md` without interviewing again. |
-| 3. Tickets | `/to-tickets` | A spec exists. It splits it into vertical-slice tickets with blocking edges and a complexity tier (and suggested model) per ticket. |
+| 3. Tickets | `/to-tickets` | A spec exists. It splits it into vertical-slice tickets with blocking edges and a complexity tier (S, M or L) per ticket. |
 | 4. Implement | `/implement` | The tickets fit in one session. Works the tickets in order with TDD, then reviews against the spec. |
-| | `/implement-spec-phased` | The work is large. Builds in resumable phases of N tickets with one subagent per ticket at its tier's model, merging to an integration branch. |
+| | `/implement-spec-phased` | The work is large. Builds in resumable phases of N tickets with one subagent per ticket at its tier's effort, merging to an integration branch. |
 
 Supporting skills, loaded by the model when needed: `tdd` (red-green loop at agreed seams) and `agent-code-review` (reviews a diff against the spec and the repo's standards).
 
@@ -45,7 +45,7 @@ Each ticket file opens with:
 
 - `**Status:**` `ready-for-agent` (an agent can build it), `ready-for-human` (needs a person), or `resolved`.
 - `**Blocked by:**` the ticket numbers that must be resolved first, or `None`.
-- `**Tier:**` `S` (sonnet / low), `M` (sonnet / medium) or `L` (opus / high), with a few words naming the signal that set it. The tier is the suggested model and effort for whoever implements the ticket.
+- `**Tier:**` `S` (low), `M` (medium) or `L` (high), with a few words naming the signal that set it. The tier sets the effort for whoever implements the ticket and names no model. Claude Code maps S and M to `sonnet` and L to `opus`. In Copilot, subagents run at the session's model; to use Copilot Fusion, pick it in the model picker (Standard for S and M work, High or Max for L).
 
 ### Repo overrides
 

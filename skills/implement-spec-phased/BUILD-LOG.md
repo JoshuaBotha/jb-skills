@@ -21,10 +21,10 @@ Current phase: 1
 
 ## Tickets
 
-| # | Title | Tier | Model / effort | Why | Phase | State | Branch | Worktree | Merge SHA |
-|---|---|---|---|---|---|---|---|---|---|
-| 01 | ... | M | sonnet / medium | extends the envelope seam | P1 | queued | | | |
-| 12 | [human] ... | | | | | human | | | |
+| # | Title | Tier | Effort | Model | Why | Phase | State | Branch | Worktree | Merge SHA |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01 | ... | M | medium | sonnet | extends the envelope seam | P1 | queued | | | |
+| 12 | [human] ... | | | | | | human | | | |
 
 ## Events
 
@@ -41,4 +41,4 @@ Current phase: 1
 - `blocked`: stuck after escalation; the reason is in Events.
 - `human`: a `ready-for-human` ticket; it changes to `merged` only once its ticket file says `**Status:** resolved`.
 
-The user may edit Tier, Model / effort and Phase directly; the log as it stands on disk wins over the tickets' Tier lines and any earlier plan.
+Model is `sonnet` or `opus` in Claude Code, and `session` (the session's model) in Copilot or any other harness, unless the user named one. The user may edit Tier, Effort, Model and Phase directly; the log as it stands on disk wins over the tickets' Tier lines and any earlier plan.

@@ -4,11 +4,11 @@
 
 ## What it does
 
-Builds a whole cycle on one **integration branch**, a **phase** of N tickets at a time. Each ticket gets its own git worktree and its own implementer subagent, started at the model its tier names. A merger subagent lands tickets one at a time. Progress lives in a **build log** on disk, so each phase can run in a fresh session and a killed run resumes where it stopped.
+Builds a whole cycle on one **integration branch**, a **phase** of N tickets at a time. Each ticket gets its own git worktree and its own implementer subagent, started at the model and effort its tier maps to in the harness you run it in. A merger subagent lands tickets one at a time. Progress lives in a **build log** on disk, so each phase can run in a fresh session and a killed run resumes where it stopped.
 
 ## When to use it
 
-Many tickets; tiers that differ enough that a cheap model for S tickets and opus for L tickets is worth it; or work that should pause at checkpoints. For a handful of tickets, [implement](./implement.md) is simpler.
+Many tickets; tiers that differ enough that different models or effort levels are worth it (in Claude Code, sonnet for S tickets and opus for L); or work that should pause at checkpoints. For a handful of tickets, [implement](./implement.md) is simpler.
 
 ## Reads and writes
 
@@ -25,7 +25,7 @@ Many tickets; tiers that differ enough that a cheap model for S tickets and opus
 5. **Implement the phase**: up to 3 implementers in parallel. Each builds test-first with `tdd`, commits after each green cycle, revises the area's design doc when the ticket changes a decision it explains, runs the full suite, and merges the integration tip. A stuck ticket is retried once a tier higher, then marked `blocked`.
 6. **Merge** one ticket at a time, and set its ticket file to `resolved`.
 7. **Phase gate**: reports what merged, what's blocked, and the exact command to continue (`/clear`, then the same command). The session ends there.
-8. **Review phase**: `agent-code-review` on the integration branch, fixes in one opus implementer, then worktrees are removed and any draft PR is marked ready.
+8. **Review phase**: `agent-code-review` on the integration branch, fixes in one implementer (opus in Claude Code), then worktrees are removed and any draft PR is marked ready.
 
 ## Ticket states in the build log
 
@@ -33,7 +33,9 @@ Many tickets; tiers that differ enough that a cheap model for S tickets and opus
 
 ## Harness notes
 
-Choosing a subagent's model per call is a Claude Code feature. In Copilot the implementers run at the default model, and the tiers only inform you at the approval gate.
+Tickets name no model. At the plan step the skill fills each build-log row's Model for the harness it runs in: `sonnet` or `opus` in Claude Code, and `session` in Copilot. A `session` subagent gets no model, so it runs at the session's model; the skill never picks one by name, even though Copilot offers Claude models. You can name a model per ticket at the approval gate. Tiers still set effort, where the harness supports it.
+
+To run on Copilot Fusion, pick **Copilot Fusion** in the model picker before starting: Fusion Standard for cycles of S and M tickets, High or Max when L tickets dominate. GitHub documents that Fusion "doesn't start" subagents and gives no Fusion identifier for a subagent's model, so whether the implementers inherit Fusion isn't documented. Hover over the effort-level label under a response to see which models ran.
 
 ## Origin
 
