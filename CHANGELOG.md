@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.0](https://github.com/JoshuaBotha/jb-skills/compare/v0.4.0...v0.5.0) (2026-12-23)
+
+
+### Features
+
+* add a voice mode to the grill skills ([#9](https://github.com/JoshuaBotha/jb-skills/issues/9)) ([0335a9f](https://github.com/JoshuaBotha/jb-skills/commit/0335a9f759de7b53b6a9b3a24b6016f288c762ab))
+* ask grill questions through the harness's question tool ([#11](https://github.com/JoshuaBotha/jb-skills/issues/11)) ([f5585a2](https://github.com/JoshuaBotha/jb-skills/commit/f5585a2152143f96a7517b264718ba768f8f64a6))
+
 ## [0.4.0](https://github.com/JoshuaBotha/jb-skills/compare/v0.3.0...v0.4.0) (2026-12-15)
 
 
