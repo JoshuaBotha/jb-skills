@@ -35,7 +35,7 @@ Fit the content to the tool you have:
 |---|---|---|
 | `AskUserQuestion` (Claude Code) | 1 to 4 questions, 2 to 4 options each | Context and question in `question`; a topic tag of at most 12 characters in `header`; the trade-off in each option's `description`; "(Recommended)" at the end of the first label. Use `preview` only to compare something visual, such as code or a layout. |
 | `askQuestions` (VS Code) | A few questions | A unique `header` of at most 50 characters; only the question itself in `question`, at most 200 characters; its context in `message`; the trade-off in each option's `description`; `recommended: true` on your pick instead of a label suffix. |
-| `ask_user` (Copilot) | One question: call it again for each question in the round | Context and question in `question`, or context in `message` if the tool takes a form. Choices are plain strings, so put a few words of trade-off in each, or in the question; "(Recommended)" at the end of the first. |
+| `ask_user` (Copilot) | One question: call it again for each question in the round | Choices have no separate description, so each choice's own text carries its trade-off: "Soft delete: easy to undo, but the data stays". Put your pick first with "(Recommended)" after its name. If the tool takes a form, use one field per call: context in `message`, the question itself in the field's `title`, your pick as the `default`, and at most one sentence in the field's `description` on why you recommend it. Never describe the choices there. Otherwise, context and question both go in `question`. |
 
 If the tool's own schema differs from this table, follow the schema.
 

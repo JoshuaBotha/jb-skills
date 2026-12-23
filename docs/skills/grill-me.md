@@ -30,7 +30,7 @@ The tools differ, so the skill says where each piece goes:
 |---|---|---|
 | Claude Code | `AskUserQuestion` | 1 to 4 questions per call, 2 to 4 options each, a 12-character header. Larger rounds take several calls. |
 | VS Code (its own chat harness, which VS Code is retiring in favour of Copilot's) | `askQuestions` | Question text up to 200 characters, with context in a separate `message` field and a `recommended` flag on options. |
-| Copilot CLI and Copilot sessions | `ask_user` | One question per call. Choices are plain strings, with no separate description. |
+| Copilot CLI and Copilot sessions | `ask_user` | One question per call, shown as a form in recent versions. Choices have no separate description, so each one carries its trade-off in its own text. |
 
 The limits come from the [Claude Code docs](https://code.claude.com/docs/en/agent-sdk/user-input) and from the tool definitions shipped in VS Code 1.151.1 and its bundled Copilot runtime, read in December 2026. The skill tells the agent to follow the tool's own schema if it has changed. A harness with no question tool gets numbered questions in chat, worded so "yes" accepts the recommendation.
 
