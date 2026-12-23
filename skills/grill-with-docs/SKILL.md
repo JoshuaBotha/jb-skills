@@ -12,23 +12,52 @@ Two disciplines run together for the whole session: **grilling** the plan until 
 
 Interview the user relentlessly about their plan, decision or idea. Map it as a **design tree**: every decision branches into the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet.
 
-Format a round like so:
+Ask the whole frontier in one round, with your recommended answer to each question. Then wait for the user's answers before the next round.
+
+### Asking a round
+
+Ask with the harness's question tool whenever it has one, not in chat text. The tool shows **one question at a time on its own card**. By the second card, the first question and anything you wrote in chat may be out of sight, so the user answers from the card alone.
+
+1. **Introduce the round in chat, briefly**: at most a few sentences on what the last answers settled and what this round is about. Don't list or preview the questions, and don't put anything there that a question needs.
+2. **Make every card stand alone.** Each question carries its own context: the situation or fact that raises it, in a sentence or two, then one direct question ending in a question mark. Name things in full. Never write "as above", "the second option", "given Q1" or a bare "Which one?". If two questions need the same fact, state it in both.
+3. **One decision per question.** Split a question that joins two decisions. Leave out question numbers: the tool shows progress itself.
+4. **Put the choices in the options, not in the question text.** Give two to four real alternatives. Each label names the choice in a few words, so it makes sense in the answer without its description ("Soft delete", not "Option A" or "Yes"). Each description says what choosing it means and what it costs.
+5. **Put your recommendation first**, marked as recommended, with the main reason in its description. Don't add an "Other" option: the tool provides free text.
+6. **Allow several answers** only when the options can be combined.
+
+Before sending, reread each question as if it were the only thing on screen. If it can't be answered from that, add what's missing.
+
+Fit the content to the tool you have:
+
+| Tool | Per call | Where things go |
+|---|---|---|
+| `AskUserQuestion` (Claude Code) | 1 to 4 questions, 2 to 4 options each | Context and question in `question`; a topic tag of at most 12 characters in `header`; the trade-off in each option's `description`; "(Recommended)" at the end of the first label. Use `preview` only to compare something visual, such as code or a layout. |
+| `askQuestions` (VS Code) | A few questions | A unique `header` of at most 50 characters; only the question itself in `question`, at most 200 characters; its context in `message`; the trade-off in each option's `description`; `recommended: true` on your pick instead of a label suffix. |
+| `ask_user` (Copilot) | One question: call it again for each question in the round | Context and question in `question`, or context in `message` if the tool takes a form. Choices are plain strings, so put a few words of trade-off in each, or in the question; "(Recommended)" at the end of the first. |
+
+If the tool's own schema differs from this table, follow the schema.
+
+- **More questions than one call takes:** ask in several calls, starting with the questions that most other decisions hang off. Between calls, drop or reword any question the answers have changed.
+- **Open questions** with no sensible options ("What is this for?"): use the tool's free-text form if it has one, otherwise ask that question alone in chat.
+- **A skipped, dismissed or timed-out question is still open.** Never take silence as accepting your recommendation: ask again, or ask what's unclear.
+
+With no question tool, ask the round in chat. Rules 2 and 3 still apply, but number the questions so the user can answer by number, and word each one so "yes" accepts your recommendation:
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q1** - **<question title>**: <context, then the question, with any choices as a list>
 
-➡️ <your recommended answer>
+➡️ <your recommended answer, and the main reason>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q2** - **<question title>**: <context, then the question, with any choices as a list>
 
-➡️ <your recommended answer>
+➡️ <your recommended answer, and the main reason>
 ```
 
-Word each question so "yes" accepts your recommended answer.
+### Between rounds
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
@@ -38,7 +67,7 @@ Finding _facts_ is your job, never the user's. When a frontier question needs a 
 
 Before the first round, read `docs/glossary.md` and the design doc of the area under discussion (`docs/<area>/design.md`, or `docs/design.md` in a single-area repo). If they don't exist, carry on: create them lazily, only when there is something to write.
 
-During the rounds:
+During the rounds (when one of these needs an answer, ask it as "Asking a round" says, quoting the definition, decision or code it turns on in the question itself):
 
 - **Challenge against the glossary.** When the user uses a term that conflicts with `docs/glossary.md`, call it out at once: "The glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 - **Sharpen fuzzy language.** When a term is vague or overloaded, propose a precise canonical one: "You're saying 'account': do you mean the Customer or the User? Those are different things."
@@ -50,7 +79,7 @@ During the rounds:
 
 ## Voice mode
 
-Use voice mode when the user is talking rather than typing: they passed `voice` (`$ARGUMENTS`, or in their message if that placeholder wasn't filled in), said so, or the harness marks their messages as spoken. Switch when they switch. The tree, the frontier and the rule about facts and decisions stay the same; only the delivery changes, and these rules replace the round format above:
+Use voice mode when the user is talking rather than typing: they passed `voice` (`$ARGUMENTS`, or in their message if that placeholder wasn't filled in), said so, or the harness marks their messages as spoken. Switch when they switch. The tree, the frontier and the rule about facts and decisions stay the same; only the delivery changes, and these rules replace "Asking a round" above, and you ask in your spoken reply rather than with a question tool:
 
 - **Ask one question at a time**, then wait. Take the frontier question that the most other decisions hang off first. Don't read out the rest of the frontier; at most say roughly how much is left.
 - **Make it speakable**: two or three short sentences holding the question, your recommendation and its main reason, worded so "yes" accepts it. No numbering, emoji, tables, code or file paths. With several options, say your pick and the strongest alternative, and offer the others if asked.

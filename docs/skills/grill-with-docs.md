@@ -18,7 +18,7 @@ The plan introduces or changes domain concepts, the team's words for things are 
 
 ## How it works
 
-The grilling rounds run as in `grill-me`. Alongside them it:
+The grilling rounds run as in `grill-me`, including [how questions are asked](./grill-me.md#how-questions-are-asked) through the question tools in Claude Code and Copilot. Alongside them it:
 
 - **Challenges terms** that conflict with the glossary ("the glossary says X, you seem to mean Y").
 - **Sharpens fuzzy words** into one canonical term, listing the rejected synonyms under `_Avoid_`.
@@ -38,4 +38,4 @@ An ADR folder spreads one area's reasoning across many small files, and supersed
 
 Adapted from [`grill-with-docs`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/grill-with-docs), [`grilling`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/productivity/grilling) and [`domain-modeling`](https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering/domain-modeling) in [mattpocock/skills](https://github.com/mattpocock/skills) v1.3.2, used under the MIT License (see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)).
 
-Upstream it was a wrapper calling two shared skills, `grilling` and `domain-modeling`. Both are inlined here. The glossary moved from the repo root (`GLOSSARY.md`, with multi-context `GLOSSARY-MAP.md` support) to a single `docs/glossary.md`. Upstream's ADRs (`docs/adr/NNNN-<slug>.md`, from `ADR-FORMAT.md`) were replaced by per-area design docs: `DESIGN-DOC-FORMAT.md` keeps upstream's three-part bar and its "What qualifies" list, and adds areas, numbering, evidence labels and revising in place. Voice mode is an addition of this repo.
+Upstream it was a wrapper calling two shared skills, `grilling` and `domain-modeling`. Both are inlined here. The glossary moved from the repo root (`GLOSSARY.md`, with multi-context `GLOSSARY-MAP.md` support) to a single `docs/glossary.md`. Upstream's ADRs (`docs/adr/NNNN-<slug>.md`, from `ADR-FORMAT.md`) were replaced by per-area design docs: `DESIGN-DOC-FORMAT.md` keeps upstream's three-part bar and its "What qualifies" list, and adds areas, numbering, evidence labels and revising in place. Voice mode and the question-tool guidance are additions of this repo.
